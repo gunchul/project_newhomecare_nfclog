@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error - Clock In</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="error-icon">✕</div>
+            <h1>{{ error }}</h1>
+
+            {% if details %}
+            <p class="error-details">{{ details }}</p>
+            {% endif %}
+
+            {% if allow_retry %}
+            <div class="retry-section">
+                <p>Please try again with a different phone number:</p>
+                <form id="retry-form" action="/clockin" method="GET">
+                    <input type="hidden" name="picc_data" value="{{ picc_data }}">
+                    <input type="hidden" name="cmac" value="{{ cmac }}">
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="04XX XXX XXX" required>
+                    </div>
+
+                    <button type="submit" class="btn-primary">Try Again</button>
+                </form>
+            </div>
+            {% endif %}
+
+            <div class="info-box error">
+                <p><strong>Need help?</strong></p>
+                <p>Please contact your administrator if this problem persists.</p>
+            </div>
+
+            <a href="/" class="btn-secondary">Close</a>
+        </div>
+    </div>
+</body>
+
+</html>

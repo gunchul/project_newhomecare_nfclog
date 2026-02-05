@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock In - Home Care Visit</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="header">
+                <h1>🏠 Clock In</h1>
+                <p class="client-info">Client: <strong>{{ client_name }}</strong></p>
+                {% if client_address %}
+                <p class="address">{{ client_address }}</p>
+                {% endif %}
+            </div>
+
+            <div class="verified-badge">
+                {% if cmac_verified %}
+                <span class="badge success">✓ Tag Verified</span>
+                {% else %}
+                <span class="badge warning">⚠ Tag Not Verified</span>
+                {% endif %}
+            </div>
+
+            <form id="clockin-form">
+                <div class="form-group">
+                    <label for="phone">Your Phone Number</label>
+                    <input 
+                        type="tel" 
+                        id="phone" 
+                        name="phone" 
+                        placeholder="04XX XXX XXX or +61 4XX XXX XXX"
+                        required
+                        autocomplete="tel"
+                    >
+                    <small class="hint">Australian mobile number format</small>
+                </div>
+
+                <div id="gps-status" class="gps-status">
+                    <span class="loading">📍 Getting your location...</span>
+                </div>
+
+                <button type="submit" id="submit-btn" class="btn-primary" disabled>
+                    <span class="btn-text">Clock In</span>
+                    <span class="btn-loading" style="display: none;">
+                        <span class="spinner"></span> Processing...
+                    </span>
+                </button>
+            </form>
+
+            <div id="error-message" class="error-message" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script>
+        // Pass server data to JavaScript
+        const tagData = {
+            tagUid: "{{ tag_uid }}",
+            piccData: "{{ picc_data }}",
+            cmac: "{{ cmac }}",
+            cmacVerified: {{ 'true' if cmac_verified else 'false' }}
+        };
+    </script>
+    <script src="/static/js/clockin.js"></script>
+</body>
+</html>

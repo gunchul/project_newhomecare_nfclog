@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clock In Successful</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <div class="success-icon">✓</div>
+            <h1>Clock In Successful!</h1>
+
+            <div class="success-details">
+                <p class="greeting">Welcome, <strong>{{ worker_name }}</strong></p>
+                <p>You have successfully clocked in at:</p>
+                <p class="client-name">{{ client_name }}</p>
+                <p class="timestamp">{{ visited_at.strftime('%I:%M %p, %B %d, %Y') }}</p>
+            </div>
+
+            <div class="info-box">
+                <p>📍 Location recorded</p>
+                <p>🏷️ Tag verified</p>
+            </div>
+
+            <a href="/" class="btn-secondary">Close</a>
+        </div>
+    </div>
+</body>
+
+</html>
